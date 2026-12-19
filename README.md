@@ -19,12 +19,19 @@ Destaques da página:
 ## Stack
 
 - HTML, CSS e JavaScript
-- Publicação planejada: GitHub Pages ou Vercel
+- Publicado no GitHub Pages: https://matheusmagalhaes-dev.github.io/Portif-lio/
+- Music player com playlist top global via YouTube (sem autoplay)
 - Evolução planejada: React + TypeScript + Vite + Tailwind CSS
 
 ## Como rodar
 
 Abra o arquivo `index.html` no navegador. Não precisa instalar nada.
+
+Para publicar no GitHub Pages:
+
+1. Coloque o HTML como `index.html` na raiz do repositório.
+2. Em **Settings → Pages**, selecione a branch `main` e a pasta raiz `/`.
+3. Acesse o link gerado pelo GitHub Pages.
 
 ## Contato
 
