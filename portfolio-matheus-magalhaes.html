@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Portfólio de Matheus Magalhães — desenvolvedor graduado em Sistemas para Internet, com foco em backend, trajetória para fullstack e automação com agentes de IA." />
+    <link rel="icon" href="data:," />
+    <title>Matheus Magalhães — Backend → Fullstack · Agentes de IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#0a0e13; --bg2:#0d1219; --panel:#11171f; --panel2:#151d27;
+        --line:#1f2a36; --line2:#2a3948;
+        --text:#e9eff5; --muted:#9fb0bf; --faint:#6b7d8d;
+        --mint:#3ddc97; --mint-dim:rgba(61,220,151,.12);
+        --amber:#ffb454; --violet:#a78bfa; --cyan:#38bdf8; --rose:#fb7185;
+        --radius:18px;
+        --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+        --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth;overflow-x:clip}
+      body{
+        margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+        line-height:1.6;-webkit-font-smoothing:antialiased;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+        overflow-x:hidden;
+      }
+      ::selection{background:var(--mint);color:#06251a}
+      a{color:inherit}
+      button{font-family:inherit;cursor:pointer;min-height:40px}
+      .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+      .mono{font-family:var(--mono)}
+
+      /* ---------- background texture ---------- */
+      .bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+        background:
+          radial-gradient(720px 420px at 85% -5%,rgba(61,220,151,.10),transparent 60%),
+          radial-gradient(640px 420px at -10% 30%,rgba(56,189,248,.07),transparent 60%),
+          var(--bg);}
+      .bg-fx::after{content:"";position:absolute;inset:0;
+        background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                         linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+        background-size:56px 56px;
+        -webkit-mask-image:linear-gradient(to bottom,black 0%,transparent 70%);
+                mask-image:linear-gradient(to bottom,black 0%,transparent 70%);}
+
+      /* ---------- nav ---------- */
+      header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+        background:rgba(10,14,19,.82);border-bottom:1px solid var(--line)}
+      .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+      .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.01em}
+      .brand-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;
+        background:var(--mint);color:#06251a;font-family:var(--mono);font-weight:700;font-size:14px}
+      .brand small{display:block;font-weight:500;color:var(--faint);font-size:11.5px;letter-spacing:.04em;line-height:1.2}
+      .nav-links{display:flex;align-items:center;gap:4px}
+      .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;
+        padding:9px 13px;border-radius:10px;transition:color .15s,background .15s}
+      .nav-links a:hover{color:var(--text);background:var(--panel2)}
+      .nav-cta{background:var(--text)!important;color:#0a0e13!important;margin-left:8px}
+      .nav-cta:hover{background:var(--mint)!important}
+
+      /* ---------- hero ---------- */
+      .hero{padding-top:72px;padding-bottom:30px}
+      .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+      .status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid var(--line2);
+        border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.02)}
+      .status .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);
+        box-shadow:0 0 0 0 rgba(61,220,151,.5);animation:pulse 2.2s infinite}
+      @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.45)}70%{box-shadow:0 0 0 8px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+      h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.035em;font-weight:900;margin:24px 0 6px}
+      h1 .accent{color:var(--mint)}
+      .role{font-size:clamp(20px,3vw,27px);font-weight:700;letter-spacing:-.015em;color:var(--muted);margin:0 0 18px}
+      .role strong{color:var(--text)}
+      .lead{color:var(--muted);font-size:17px;max-width:54ch;margin:0 0 30px}
+      .lead strong{color:var(--text);font-weight:700}
+      .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:42px}
+      .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;
+        padding:13px 22px;border-radius:13px;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s}
+      .btn:active{transform:scale(.98)}
+      .btn-primary{background:var(--mint);color:#06251a}
+      .btn-primary:hover{background:#5ce8ab}
+      .btn-ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+      .btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
+      .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+      .stat{padding:18px 18px 4px 0}
+      .stat + .stat{padding-left:18px;border-left:1px solid var(--line)}
+      .stat b{display:block;font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+      .stat b em{font-style:normal;color:var(--mint)}
+      .stat>span{font-size:13px;color:var(--faint);font-weight:500;line-height:1.4;display:block;margin-top:3px}
+
+      /* code window */
+      .code-card{background:#0c1118;border:1px solid var(--line2);border-radius:var(--radius);
+        overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(.6deg)}
+      .code-head{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);
+        background:rgba(255,255,255,.02)}
+      .code-head i{width:11px;height:11px;border-radius:50%;display:block}
+      .code-head .r{background:#fb7185}.code-head .y{background:#ffb454}.code-head .g{background:#3ddc97}
+      .code-head span{margin-left:8px;font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+      .code-body{padding:20px 22px 8px;font-family:var(--mono);font-size:13.5px;line-height:1.85;overflow-x:auto;white-space:pre}
+      .tk-k{color:var(--violet)} .tk-s{color:var(--amber)} .tk-f{color:var(--cyan)}
+      .tk-p{color:var(--mint)} .tk-c{color:#5b6b7a;font-style:italic} .tk-n{color:#f9a8d4}
+      .code-foot{border-top:1px solid var(--line);padding:14px 22px;font-family:var(--mono);font-size:13px;
+        display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:rgba(61,220,151,.04)}
+      .code-foot .prompt{color:var(--faint)}
+      .code-foot .pass{color:var(--mint);font-weight:700}
+
+      /* ---------- tech strip ---------- */
+      .strip{margin:56px 0 0;border-block:1px solid var(--line);padding:18px 0;overflow:hidden;
+        -webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);
+                mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}
+      .strip-track{display:flex;gap:44px;width:max-content;animation:slide 30s linear infinite}
+      .strip:hover .strip-track{animation-play-state:paused}
+      @keyframes slide{to{transform:translateX(-50%)}}
+      .strip span{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--faint);white-space:nowrap;
+        display:flex;align-items:center;gap:44px}
+      .strip span::after{content:"◆";font-size:8px;color:var(--mint)}
+
+      /* ---------- sections ---------- */
+      section{padding:88px 0 8px}
+      .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+      .sec-tag{font-family:var(--mono);font-size:13px;color:var(--mint);font-weight:700;margin:0 0 10px}
+      h2{font-size:clamp(32px,4.6vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:0}
+      .sec-sub{color:var(--muted);max-width:46ch;margin:0;font-size:16px}
+
+      /* sobre */
+      .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+      .about-copy p{color:var(--muted);font-size:16.5px;margin:0 0 18px}
+      .about-copy p strong{color:var(--text)}
+      .about-copy p:first-child{font-size:19px;color:var(--text);line-height:1.55}
+      .trajectory{list-style:none;margin:0;padding:0;position:relative}
+      .trajectory::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line2)}
+      .trajectory li{position:relative;padding:0 0 30px 38px}
+      .trajectory li:last-child{padding-bottom:4px}
+      .trajectory li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;
+        background:var(--bg);border:3px solid var(--faint)}
+      .trajectory li.now::before{border-color:var(--mint);background:var(--mint)}
+      .trajectory .when{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--mint);
+        text-transform:uppercase;letter-spacing:.08em}
+      .trajectory h3{margin:4px 0 5px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+      .trajectory p{margin:0;color:var(--muted);font-size:15px}
+
+      /* projetos */
+      .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
+      .filter{background:transparent;border:1px solid var(--line2);color:var(--muted);font-weight:700;
+        font-size:14px;padding:9px 18px;border-radius:999px;transition:all .15s}
+      .filter:hover{color:var(--text);border-color:var(--faint)}
+      .filter[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:#06251a}
+      .projects{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+      .project{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+        overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+      .project:hover{border-color:var(--line2);transform:translateY(-3px)}
+      .project[hidden]{display:none}
+      .project-visual{height:190px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+      .project-visual svg{position:absolute;inset:0;width:100%;height:100%}
+      .project-num{position:absolute;top:14px;left:16px;font-family:var(--mono);font-size:12px;font-weight:700;
+        color:rgba(255,255,255,.75);background:rgba(0,0,0,.4);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+      .project-status{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:11.5px;font-weight:700;
+        padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+      .st-dev{color:var(--amber)} .st-test{color:var(--mint)} .st-client{color:var(--cyan)}
+      .project-body{padding:26px 26px 24px;display:flex;flex-direction:column;flex:1}
+      .project-body h3{margin:0 0 4px;font-size:24px;font-weight:900;letter-spacing:-.02em}
+      .project-kind{font-family:var(--mono);font-size:12.5px;color:var(--faint);margin:0 0 14px}
+      .project-body>p{color:var(--muted);font-size:15.5px;margin:0 0 18px}
+      .challenge{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:20px}
+      .challenge b{display:block;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;
+        letter-spacing:.09em;color:var(--mint);margin-bottom:5px}
+      .challenge p{margin:0;font-size:14.5px;color:var(--muted)}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+      .chip{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);
+        border:1px solid var(--line2);padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.02)}
+
+      /* habilidades */
+      .skills{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+      .skill-panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+      .skill-panel.learning{background:linear-gradient(160deg,rgba(61,220,151,.07),var(--panel) 55%);border-color:rgba(61,220,151,.35)}
+      .skill-panel h3{margin:0 0 6px;font-size:21px;font-weight:900;letter-spacing:-.015em;display:flex;align-items:center;gap:11px}
+      .skill-panel h3 .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+      .ico-solid{background:var(--mint-dim);color:var(--mint)}
+      .ico-grow{background:rgba(255,180,84,.13);color:var(--amber)}
+      .skill-panel>p{color:var(--muted);font-size:15px;margin:0 0 24px}
+      .skill-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+      .skill-list li{display:flex;align-items:center;justify-content:space-between;gap:14px;
+        padding:13px 4px;border-bottom:1px solid var(--line)}
+      .skill-list li:last-child{border-bottom:none}
+      .skill-list .name{font-weight:800;font-size:16.5px;display:flex;align-items:center;gap:11px}
+      .skill-list .name i{width:9px;height:9px;border-radius:3px;background:var(--mint);flex:none}
+      .learning .skill-list .name i{background:var(--amber)}
+      .skill-list .level{font-family:var(--mono);font-size:12px;color:var(--faint);text-align:right}
+      .tools-row{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+        border:1px dashed var(--line2);border-radius:var(--radius);padding:20px 24px}
+      .tools-row b{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-right:6px}
+
+      /* foco */
+      .focus{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+      .focus-card{border-top:3px solid var(--mint);padding:22px 4px 0}
+      .focus-card:nth-child(2){border-color:var(--cyan)}
+      .focus-card:nth-child(3){border-color:var(--amber)}
+      .focus-card h3{margin:0 0 8px;font-size:18px;font-weight:900;letter-spacing:-.01em}
+      .focus-card p{margin:0;color:var(--muted);font-size:15px}
+
+      /* contato */
+      .contact-box{background:linear-gradient(150deg,#12211b,#0d141d 60%);border:1px solid rgba(61,220,151,.3);
+        border-radius:24px;padding:52px;margin-bottom:8px}
+      .contact-box h2{max-width:16ch}
+      .contact-box>p{color:var(--muted);font-size:17px;max-width:56ch;margin:16px 0 34px}
+      .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+      .contact-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;
+        background:rgba(10,14,19,.55);border:1.5px dashed var(--line2);border-radius:16px;
+        padding:20px;color:var(--text);transition:border-color .15s,background .15s;width:100%}
+      .contact-card:hover{border-color:var(--mint);background:rgba(61,220,151,.05)}
+      .contact-card svg{color:var(--mint);margin-bottom:9px}
+      .contact-card b{font-size:16.5px;font-weight:800}
+      .contact-card span{font-family:var(--mono);font-size:12px;color:var(--amber)}
+      a.contact-card{text-decoration:none;border-style:solid}
+      a.contact-card span{color:var(--muted);word-break:break-all}
+      .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+      .copy-note{font-size:13.5px;color:var(--faint)}
+
+      footer{border-top:1px solid var(--line);margin-top:80px;padding:34px 0 44px}
+      .foot{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
+      .foot p{margin:0;color:var(--faint);font-size:13.5px}
+      .foot .stack{font-family:var(--mono);font-size:12.5px}
+      .foot .stack b{color:var(--muted)}
+
+      /* toast */
+      .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        transform:translate(-50%,80px);z-index:80;background:#16202b;border:1px solid var(--line2);
+        color:var(--text);font-weight:600;font-size:14.5px;padding:14px 20px;border-radius:14px;
+        box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transition:transform .3s,opacity .3s;
+        max-width:min(92vw,480px);text-align:center;pointer-events:none}
+      .toast.show{transform:translate(-50%,0);opacity:1}
+      .toast b{color:var(--amber)}
+
+      .reveal{opacity:1}
+
+      @media (max-width:920px){
+        .hero-grid,.about-grid{grid-template-columns:1fr}
+        .code-card{transform:none;max-width:560px}
+        .projects,.skills{grid-template-columns:1fr}
+        .contact-grid{grid-template-columns:1fr 1fr}
+        .focus{grid-template-columns:1fr;gap:8px}
+        .contact-box{padding:36px 26px}
+      }
+      @media (max-width:640px){
+        .nav-links a:not(.nav-cta){display:none}
+        .hero{padding-top:48px}
+        .stat>span{font-size:11.5px}
+        section{padding-top:64px}
+        .stats{grid-template-columns:repeat(3,1fr)}
+        .stat b{font-size:23px}
+        .code-body{font-size:11px;padding:16px 14px 4px}
+        .contact-grid{grid-template-columns:1fr}
+        .brand small{display:none}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .strip-track,.status .dot{animation:none}
+        .reveal{opacity:1;transform:none;transition:none}
+        .project:hover{transform:none}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-fx" aria-hidden="true"></div>
+
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#topo" aria-label="Matheus Magalhães — início">
+          <span class="brand-mark">M_</span>
+          <span>Matheus Magalhães<small>BACKEND → FULLSTACK · IA</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#sobre">Sobre</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#habilidades">Habilidades</a>
+          <a class="nav-cta" href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo">
+      <!-- ================= HERO ================= -->
+      <div class="wrap hero">
+        <div class="hero-grid">
+          <div>
+            <span class="status"><span class="dot"></span> Graduado em Sistemas para Internet · backend → fullstack · agentes de IA</span>
+            <h1>Matheus<br />Magalhães<span class="accent">.</span></h1>
+            <p class="role">Desenvolvedor com foco em backend, <strong>em trajetória para fullstack</strong>.</p>
+            <p class="lead">
+              Graduado em <strong>Sistemas para Internet</strong>, já programo em <strong>TypeScript e JavaScript</strong>
+              e estou em especialização prática em <strong>Python, FastAPI e testes automatizados</strong> — sem apagar
+              o foco em backend, avançando para atuar <strong>fullstack</strong>. Também trabalho bem com
+              <strong>agentes de IA</strong>, automatizando tarefas e fluxos com assistentes de IA no dia a dia.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projetos">Ver projetos
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#contato">Falar comigo</a>
+            </div>
+            <div class="stats">
+              <div class="stat"><b><span data-count="26">0</span><em>✓</em></b><span>testes passando na API do AMVE Cinema</span></div>
+              <div class="stat"><b><span data-count="3">0</span></b><span>projetos em andamento</span></div>
+              <div class="stat"><b>TS<em>+</em>Py</b><span>backend sólido, rumo ao fullstack + IA</span></div>
+            </div>
+          </div>
+
+          <div class="code-card" aria-label="Resumo do perfil em formato de código">
+            <div class="code-head"><i class="r"></i><i class="y"></i><i class="g"></i><span>matheus.py — perfil</span></div>
+            <div class="code-body"><span class="tk-k">class</span> <span class="tk-f">Desenvolvedor</span>:
+    nome      = <span class="tk-s">"Matheus Magalhães"</span>
+    graduado  = <span class="tk-s">"Sistemas para Internet"</span>
+    foco      = <span class="tk-s">"backend → fullstack"</span>
+
+    <span class="tk-c"># base sólida</span>
+    domina    = [<span class="tk-s">"TypeScript"</span>, <span class="tk-s">"JavaScript"</span>,
+                 <span class="tk-s">"agentes de IA"</span>]
+
+    <span class="tk-c"># especialização prática</span>
+    aprofundando = [<span class="tk-s">"Python"</span>, <span class="tk-s">"FastAPI"</span>,
+                    <span class="tk-s">"Pytest"</span>, <span class="tk-s">"PostgreSQL"</span>,
+                    <span class="tk-s">"React"</span>]
+    automatiza = <span class="tk-s">"fluxos com assistentes de IA"</span>
+
+    <span class="tk-k">def</span> <span class="tk-f">entregar</span>(<span class="tk-p">self</span>, projeto):
+        <span class="tk-k">return</span> (projeto.testado
+                <span class="tk-k">and</span> projeto.publicado)</div>
+            <div class="code-foot">
+              <span class="prompt">$</span><span>pytest -q</span>
+              <span class="pass">26 passed ✓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="strip" aria-hidden="true">
+          <div class="strip-track" id="stripTrack">
+            <span>TypeScript</span><span>JavaScript</span><span>Python</span><span>FastAPI</span>
+            <span>Pytest</span><span>PostgreSQL</span><span>React</span><span>Vite</span>
+            <span>Tailwind CSS</span><span>Git &amp; GitHub</span><span>Vercel</span><span>APIs REST</span><span>Agentes de IA</span><span>Automação de fluxos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= SOBRE ================= -->
+      <section id="sobre">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <p class="sec-tag">// 01 — sobre mim</p>
+              <h2>Especialização prática<br />com projeto de verdade</h2>
+            </div>
+            <p class="sec-sub">Backend como base, fullstack como destino — e agentes de IA como parceiros para automatizar o que é repetitivo e focar no que importa.</p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-copy reveal">
+              <p>Sou graduado em <strong>Sistemas para Internet</strong> e desenvolvedor com foco em <strong>backend</strong> — regras de negócio, dados e a lógica por trás da tela — em <strong>trajetória para fullstack</strong>, para construir o produto de ponta a ponta sem perder a profundidade no servidor.</p>
+              <p>Minha base vem de <strong>TypeScript e JavaScript</strong>, linguagens com as quais já programei e me sinto em casa — o que também facilita o lado front da jornada fullstack. Agora estou em especialização prática em <strong>Python e FastAPI</strong>, aprofundando <strong>Pytest</strong> e <strong>PostgreSQL</strong>, e praticando <strong>React</strong> neste próprio portfólio.</p>
+              <p>Também sou bom com <strong>agentes de IA</strong>: uso assistentes de IA para <strong>automatizar tarefas e fluxos</strong> — organização, estudos, conteúdo e rotinas de desenvolvimento — sempre com revisão e critério, não no piloto automático. É, inclusive, assim que este portfólio está sendo construído e evoluído.</p>
+              <p>Fora do código, mantenho o canal <strong>SurtGardOF</strong>, onde edito e publico vídeos curtos — um laboratório de criatividade, constância e leitura de métricas que levo também para os projetos de software.</p>
+            </div>
+
+            <ol class="trajectory reveal">
+              <li>
+                <span class="when">Base</span>
+                <h3>TypeScript &amp; JavaScript</h3>
+                <p>Primeiras linguagens com as quais programei: lógica, tipagem e construção de interfaces e aplicações web.</p>
+              </li>
+              <li>
+                <span class="when">Graduação</span>
+                <h3>Graduado em Sistemas para Internet</h3>
+                <p>Formação concluída, com foco em desenvolvimento web completo — do front ao banco de dados.</p>
+              </li>
+              <li>
+                <span class="when">Cliente real</span>
+                <h3>Recanto das Borboletas</h3>
+                <p>Site institucional desenvolvido sob encomenda, já pensando na evolução para um sistema de reservas.</p>
+              </li>
+              <li class="now">
+                <span class="when">Agora</span>
+                <h3>Backend → fullstack + agentes de IA</h3>
+                <p>Especialização prática em Python/FastAPI, com a API do AMVE Cinema (estudo-fastapi) já somando 26 testes passando, evolução para fullstack com React e automação de tarefas e fluxos com assistentes de IA.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROJETOS ================= -->
+      <section id="projetos">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <p class="sec-tag">// 02 — projetos</p>
+              <h2>O que estou<br />construindo</h2>
+            </div>
+            <p class="sec-sub">Três projetos em andamento, cada um atacando um problema diferente: aplicação com API testada, fluxo de trabalho e entrega para cliente.</p>
+          </div>
+
+          <div class="filters reveal" role="group" aria-label="Filtrar projetos">
+            <button class="filter" data-filter="todos" aria-pressed="true">Todos</button>
+            <button class="filter" data-filter="backend" aria-pressed="false">Backend &amp; testes</button>
+            <button class="filter" data-filter="web" aria-pressed="false">Aplicações web</button>
+            <button class="filter" data-filter="cliente" aria-pressed="false">Cliente real</button>
+          </div>
+
+          <div class="projects">
+
+            <!-- AMVE Cinema -->
+            <article class="project reveal" data-cat="web backend">
+              <div class="project-visual" style="background:#14101f" aria-hidden="true">
+                <svg viewBox="0 0 560 190" preserveAspectRatio="xMidYMid meet">
+                  <rect width="560" height="190" fill="#14101f"/>
+                  <g>
+                    <rect x="36" y="34" width="104" height="132" rx="10" fill="#2a1f4d"/>
+                    <rect x="156" y="34" width="104" height="132" rx="10" fill="#3b2a6b"/>
+                    <rect x="276" y="34" width="104" height="132" rx="10" fill="#241a42"/>
+                    <rect x="396" y="34" width="104" height="132" rx="10" fill="#33235e"/>
+                    <circle cx="88" cy="84" r="20" fill="#a78bfa" opacity=".85"/>
+                    <circle cx="208" cy="84" r="20" fill="#fb7185" opacity=".8"/>
+                    <circle cx="328" cy="84" r="20" fill="#38bdf8" opacity=".8"/>
+                    <circle cx="448" cy="84" r="20" fill="#ffb454" opacity=".85"/>
+                    <rect x="54" y="122" width="68" height="9" rx="4.5" fill="#e9eff5" opacity=".75"/>
+                    <rect x="174" y="122" width="68" height="9" rx="4.5" fill="#e9eff5" opacity=".75"/>
+                    <rect x="294" y="122" width="68" height="9" rx="4.5" fill="#e9eff5" opacity=".75"/>
+                    <rect x="414" y="122" width="68" height="9" rx="4.5" fill="#e9eff5" opacity=".75"/>
+                    <rect x="54" y="140" width="44" height="8" rx="4" fill="#9fb0bf" opacity=".5"/>
+                    <rect x="174" y="140" width="44" height="8" rx="4" fill="#9fb0bf" opacity=".5"/>
+                    <rect x="294" y="140" width="44" height="8" rx="4" fill="#9fb0bf" opacity=".5"/>
+                    <rect x="414" y="140" width="44" height="8" rx="4" fill="#9fb0bf" opacity=".5"/>
+                  </g>
+                </svg>
+                <span class="project-num">01</span>
+                <span class="project-status st-test">● 26 testes passando na API</span>
+              </div>
+              <div class="project-body">
+                <h3>AMVE Cinema</h3>
+                <p class="project-kind">Aplicação web + API · catálogo e experiência</p>
+                <p>Aplicação voltada ao universo do cinema, pensada para organizar e apresentar conteúdo de forma visual e navegável. O <strong>estudo-fastapi</strong> faz parte deste projeto: é a API em Python com FastAPI que alimenta o AMVE Cinema, com rotas, validação de dados e uma suíte de testes que prova que tudo funciona.</p>
+                <div class="challenge">
+                  <b>Desafio técnico</b>
+                  <p>Modelar bem os dados do catálogo, manter a interface rápida conforme o conteúdo cresce e escrever testes que realmente pegam erro: cobertura das rotas da API com Pytest e os primeiros mocks com <span class="mono">monkeypatch</span>, sem deixar o backend virar uma caixa-preta.</p>
+                </div>
+                <div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Pytest</span><span class="chip">APIs REST</span></div>
+              </div>
+            </article>
+
+            <!-- AMVE Flow -->
+            <article class="project reveal" data-cat="web backend">
+              <div class="project-visual" style="background:#0b1520" aria-hidden="true">
+                <svg viewBox="0 0 560 190" preserveAspectRatio="xMidYMid meet">
+                  <rect width="560" height="190" fill="#0b1520"/>
+                  <g stroke="#2a3948" stroke-width="2.5" fill="none">
+                    <path d="M120 95h90M250 95h90M380 95h60"/>
+                    <path d="M210 95c40 0 40-46 80-46M210 95c40 0 40 46 80 46"/>
+                  </g>
+                  <g font-family="JetBrains Mono,monospace" font-size="12" text-anchor="middle">
+                    <rect x="36" y="70" width="84" height="50" rx="12" fill="#122636" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="78" y="99" fill="#e9eff5">entrada</text>
+                    <rect x="210" y="70" width="84" height="50" rx="12" fill="#122636" stroke="#3ddc97" stroke-width="2"/>
+                    <text x="252" y="99" fill="#e9eff5">processa</text>
+                    <rect x="380" y="70" width="84" height="50" rx="12" fill="#122636" stroke="#ffb454" stroke-width="2"/>
+                    <text x="422" y="99" fill="#e9eff5">entrega</text>
+                    <circle cx="290" cy="49" r="7" fill="#38bdf8"/>
+                    <circle cx="290" cy="141" r="7" fill="#3ddc97"/>
+                  </g>
+                </svg>
+                <span class="project-num">02</span>
+                <span class="project-status st-dev">● em desenvolvimento</span>
+              </div>
+              <div class="project-body">
+                <h3>AMVE Flow</h3>
+                <p class="project-kind">Aplicação web · fluxo e organização</p>
+                <p>Projeto focado em fluxo de trabalho: acompanhar etapas, estados e andamento de tarefas de um jeito claro, sem a informação se perder no caminho entre uma etapa e outra.</p>
+                <div class="challenge">
+                  <b>Desafio técnico</b>
+                  <p>Representar estados e transições de forma consistente — cada item precisa estar em um lugar só, com regras claras de como avança no fluxo.</p>
+                </div>
+                <div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span></div>
+              </div>
+            </article>
+
+            <!-- Recanto das Borboletas -->
+            <article class="project reveal" data-cat="cliente web">
+              <div class="project-visual" style="background:#171208" aria-hidden="true">
+                <svg viewBox="0 0 560 190" preserveAspectRatio="xMidYMid meet">
+                  <rect width="560" height="190" fill="#171208"/>
+                  <circle cx="452" cy="46" r="58" fill="#ffb454" opacity=".16"/>
+                  <path d="M0 190 L150 92 L262 150 L392 66 L560 150 L560 190 Z" fill="#241a0c"/>
+                  <path d="M0 190 L190 116 L330 168 L470 100 L560 142 L560 190 Z" fill="#2f2110"/>
+                  <g fill="#ffb454">
+                    <ellipse cx="150" cy="66" rx="17" ry="11" transform="rotate(-32 150 66)"/>
+                    <ellipse cx="182" cy="66" rx="17" ry="11" transform="rotate(32 182 66)"/>
+                    <ellipse cx="154" cy="86" rx="12" ry="8" transform="rotate(28 154 86)" opacity=".75"/>
+                    <ellipse cx="178" cy="86" rx="12" ry="8" transform="rotate(-28 178 86)" opacity=".75"/>
+                    <rect x="163" y="56" width="6" height="38" rx="3" fill="#e9eff5"/>
+                  </g>
+                  <g fill="#3ddc97" opacity=".8">
+                    <ellipse cx="330" cy="46" rx="11" ry="7" transform="rotate(-32 330 46)"/>
+                    <ellipse cx="352" cy="46" rx="11" ry="7" transform="rotate(32 352 46)"/>
+                    <rect x="338" y="38" width="5" height="26" rx="2.5" fill="#e9eff5"/>
+                  </g>
+                </svg>
+                <span class="project-num">03</span>
+                <span class="project-status st-client">● cliente real</span>
+              </div>
+              <div class="project-body">
+                <h3>Recanto das Borboletas</h3>
+                <p class="project-kind">Site institucional · encomenda de cliente</p>
+                <p>Site institucional desenvolvido sob encomenda para apresentar o espaço e seus serviços. A estrutura já nasce preparada para a próxima etapa: evoluir para um sistema de reservas completo.</p>
+                <div class="challenge">
+                  <b>Desafio técnico</b>
+                  <p>Entregar algo bonito e funcional agora, sem fechar a porta do futuro: arquitetura pensada para crescer até reservas com JavaScript, Python/FastAPI e PostgreSQL.</p>
+                </div>
+                <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">FastAPI · em evolução</span><span class="chip">PostgreSQL · em evolução</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HABILIDADES ================= -->
+      <section id="habilidades">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <p class="sec-tag">// 03 — habilidades</p>
+              <h2>O que domino,<br />o que estou aprofundando</h2>
+            </div>
+            <p class="sec-sub">Transparência total: backend é o foco atual, fullstack é a trajetória e agentes de IA já fazem parte do meu fluxo de trabalho.</p>
+          </div>
+
+          <div class="skills">
+            <div class="skill-panel reveal">
+              <h3>
+                <span class="ico ico-solid">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                Já domino
+              </h3>
+              <p>Base com a qual já programei e entrego — incluindo automatizar rotinas com assistentes de IA, com revisão humana.</p>
+              <ul class="skill-list">
+                <li><span class="name"><i></i>TypeScript</span><span class="level">base sólida</span></li>
+                <li><span class="name"><i></i>JavaScript</span><span class="level">base sólida</span></li>
+                <li><span class="name"><i></i>Agentes de IA</span><span class="level">automação de tarefas e fluxos</span></li>
+              </ul>
+            </div>
+
+            <div class="skill-panel learning reveal">
+              <h3>
+                <span class="ico ico-grow">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+                </span>
+                Especialização prática
+              </h3>
+              <p>Foco atual em backend e caminho para fullstack, com prática em projeto real e testes acompanhando cada passo.</p>
+              <ul class="skill-list">
+                <li><span class="name"><i></i>Python</span><span class="level">em evolução ativa</span></li>
+                <li><span class="name"><i></i>FastAPI</span><span class="level">API do AMVE Cinema (estudo-fastapi)</span></li>
+                <li><span class="name"><i></i>Pytest</span><span class="level">26 testes passando</span></li>
+                <li><span class="name"><i></i>PostgreSQL</span><span class="level">modelagem e consultas</span></li>
+                <li><span class="name"><i></i>React + Vite + Tailwind</span><span class="level">front da trajetória fullstack, em prática</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tools-row reveal">
+            <b>Fluxo de trabalho</b>
+            <span class="chip">Git &amp; GitHub</span>
+            <span class="chip">Vercel</span>
+            <span class="chip">Testes automatizados</span>
+            <span class="chip">Automação com agentes de IA</span>
+            <span class="chip">Estudo com método 50/10</span>
+            <span class="chip">Edição de vídeo · SurtGardOF</span>
+          </div>
+
+          <div class="focus">
+            <div class="focus-card reveal">
+              <h3>API bem testada</h3>
+              <p>Backend bom é backend previsível: rotas claras, validação na entrada e teste cobrindo o comportamento esperado.</p>
+            </div>
+            <div class="focus-card reveal">
+              <h3>Código que se lê</h3>
+              <p>Organização e nomes honestos valem mais que esperteza. Quem lê o código daqui a seis meses agradece — geralmente sou eu.</p>
+            </div>
+            <div class="focus-card reveal">
+              <h3>Automatizar com IA, com critério</h3>
+              <p>Agentes de IA para tirar o repetitivo do caminho — organizar, gerar rascunhos, acelerar fluxos — mantendo revisão, testes e decisão final comigo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONTATO ================= -->
+      <section id="contato">
+        <div class="wrap">
+          <div class="contact-box reveal">
+            <p class="sec-tag">// 04 — contato</p>
+            <h2>Vamos construir algo juntos?</h2>
+            <p>Sou graduado em Sistemas para Internet, desenvolvedor com foco em backend em trajetória para fullstack, e trabalho bem com agentes de IA automatizando tarefas e fluxos. Busco oportunidades — freelance ou vaga júnior — para quem aposta em especialização com seriedade. Me chama:</p>
+
+            <div class="contact-grid">
+              <a class="contact-card" href="https://github.com/MatheusMagalhaes-dev" target="_blank" rel="noopener noreferrer">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4-5.4 3.4-8.6 5"/></svg>
+                <b>GitHub</b>
+                <span>github.com/MatheusMagalhaes-dev ↗</span>
+              </a>
+              <a class="contact-card" href="https://www.linkedin.com/in/matheusmagalhaess/" target="_blank" rel="noopener noreferrer">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg>
+                <b>LinkedIn</b>
+                <span>linkedin.com/in/matheusmagalhaess ↗</span>
+              </a>
+              <a class="contact-card" href="mailto:matheus4magalhaes@gmail.com">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7L22 7"/></svg>
+                <b>E-mail</b>
+                <span>matheus4magalhaes@gmail.com</span>
+              </a>
+              <button class="contact-card" data-placeholder="Currículo">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+                <b>Currículo</b>
+                <span>adicionar PDF →</span>
+              </button>
+            </div>
+
+            <div class="contact-actions">
+              <button class="btn btn-primary" id="copyBio" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar resumo profissional
+              </button>
+              <span class="copy-note">Texto pronto para colar no LinkedIn ou no currículo.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <p>© 2026 Matheus Magalhães · Graduado em Sistemas para Internet · Backend → Fullstack · Agentes de IA</p>
+        <p class="stack">Publicação: <b>React + TypeScript + Vite + Tailwind</b> · GitHub → Vercel</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* duplicate strip for seamless loop */
+        var track = document.getElementById("stripTrack");
+        if (track) track.innerHTML += track.innerHTML;
+
+        /* toast */
+        var toast = document.getElementById("toast");
+        var toastTimer = null;
+        function showToast(html) {
+          toast.innerHTML = html;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3400);
+        }
+
+        /* placeholder contact buttons */
+        document.querySelectorAll("[data-placeholder]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            showToast("<b>" + btn.getAttribute("data-placeholder") + "</b> ainda é um espaço reservado — substitua pelo seu link real antes de publicar.");
+          });
+        });
+
+        /* copy professional summary */
+        var bio = "Matheus Magalhães — desenvolvedor graduado em Sistemas para Internet, com foco em backend e trajetória para fullstack, em especialização prática em Python e FastAPI. " +
+          "Base sólida em TypeScript e JavaScript, evolução ativa em Python, FastAPI, Pytest, PostgreSQL e React, " +
+          "com a API do AMVE Cinema testada (26 testes passando). Também trabalho bem com agentes de IA, automatizando tarefas e fluxos com assistentes de IA. " +
+          "São 3 projetos em andamento: AMVE Flow, AMVE Cinema (incluindo o estudo-fastapi) e o site institucional Recanto das Borboletas, entrega para cliente real. Contato: matheus4magalhaes@gmail.com.";
+        document.getElementById("copyBio").addEventListener("click", function () {
+          function done() { showToast("Resumo copiado ✓ É só colar onde precisar."); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(bio).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = bio;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (e) { showToast("Não consegui copiar automaticamente — selecione o texto da seção Sobre."); }
+            document.body.removeChild(ta);
+          }
+        });
+
+        /* project filters */
+        var filters = document.querySelectorAll(".filter");
+        var projects = document.querySelectorAll(".project");
+        filters.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            filters.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", "true");
+            var f = btn.getAttribute("data-filter");
+            projects.forEach(function (card) {
+              var cats = (card.getAttribute("data-cat") || "").split(" ");
+              card.hidden = !(f === "todos" || cats.indexOf(f) !== -1);
+            });
+          });
+        });
+
+        /* animated counters */
+        function countUp(el) {
+          var target = parseInt(el.getAttribute("data-count"), 10);
+          if (reduced) { el.textContent = target; return; }
+          var start = null, dur = 1100;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        document.querySelectorAll("[data-count]").forEach(countUp);
+
+        /* scroll reveal */
+        var revealEls = document.querySelectorAll(".reveal");
+        if (reduced || !("IntersectionObserver" in window)) {
+          revealEls.forEach(function (el) { el.classList.add("in"); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          revealEls.forEach(function (el) { io.observe(el); });
+        }
+      })();
+    </script>
+  </body>
+</html>
